@@ -29,6 +29,15 @@ struct DBusMenuProperties
     QVariantMap properties;
 };
 
+/// A click or other event on one entry, as EventGroup sends them: (isvu).
+struct DBusMenuEvent
+{
+    int id = 0;
+    QString eventId;
+    QDBusVariant data;
+    uint timestamp = 0;
+};
+
 /// An ARGB32 image in network byte order, as tray hosts take icons: (iiay).
 struct DBusTrayImage
 {
@@ -50,6 +59,8 @@ QDBusArgument &operator<<(QDBusArgument &argument, const DBusMenuEntry &entry);
 const QDBusArgument &operator>>(const QDBusArgument &argument, DBusMenuEntry &entry);
 QDBusArgument &operator<<(QDBusArgument &argument, const DBusMenuProperties &properties);
 const QDBusArgument &operator>>(const QDBusArgument &argument, DBusMenuProperties &properties);
+QDBusArgument &operator<<(QDBusArgument &argument, const DBusMenuEvent &event);
+const QDBusArgument &operator>>(const QDBusArgument &argument, DBusMenuEvent &event);
 QDBusArgument &operator<<(QDBusArgument &argument, const DBusTrayImage &image);
 const QDBusArgument &operator>>(const QDBusArgument &argument, DBusTrayImage &image);
 QDBusArgument &operator<<(QDBusArgument &argument, const DBusTrayToolTip &toolTip);
@@ -191,6 +202,12 @@ public Q_SLOTS:
     Q_SCRIPTABLE void Event(int id, const QString &eventId, const QDBusVariant &data,
                             uint timestamp);
     Q_SCRIPTABLE bool AboutToShow(int id);
+    /// Several events at once, as libdbusmenu, and so waybar, sends clicks. Returns the ids
+    /// not in the menu.
+    Q_SCRIPTABLE QList<int> EventGroup(const QList<greylock::DBusMenuEvent> &events);
+    /// Returns the entries needing an update, never any, and puts the ids not in the menu
+    /// in `idErrors`.
+    Q_SCRIPTABLE QList<int> AboutToShowGroup(const QList<int> &ids, QList<int> &idErrors);
 
 Q_SIGNALS:
     Q_SCRIPTABLE void LayoutUpdated(uint revision, int parent);
@@ -198,6 +215,7 @@ Q_SIGNALS:
 
 private:
     [[nodiscard]] QVariantMap propertiesOf(int id) const;
+    [[nodiscard]] bool has(int id) const { return id >= 0 && id <= m_actions.size(); }
 
     QList<TrayAction> m_actions;
     uint m_revision = 1;
@@ -207,5 +225,6 @@ private:
 
 Q_DECLARE_METATYPE(greylock::DBusMenuEntry)
 Q_DECLARE_METATYPE(greylock::DBusMenuProperties)
+Q_DECLARE_METATYPE(greylock::DBusMenuEvent)
 Q_DECLARE_METATYPE(greylock::DBusTrayImage)
 Q_DECLARE_METATYPE(greylock::DBusTrayToolTip)

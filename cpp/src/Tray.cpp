@@ -29,6 +29,8 @@ void registerTypes()
         qDBusRegisterMetaType<DBusMenuEntry>();
         qDBusRegisterMetaType<QList<DBusMenuProperties>>();
         qDBusRegisterMetaType<DBusMenuProperties>();
+        qDBusRegisterMetaType<DBusMenuEvent>();
+        qDBusRegisterMetaType<QList<DBusMenuEvent>>();
         qDBusRegisterMetaType<DBusTrayImage>();
         qDBusRegisterMetaType<QList<DBusTrayImage>>();
         qDBusRegisterMetaType<DBusTrayToolTip>();
@@ -103,6 +105,22 @@ const QDBusArgument &operator>>(const QDBusArgument &argument, DBusMenuPropertie
 {
     argument.beginStructure();
     argument >> properties.id >> properties.properties;
+    argument.endStructure();
+    return argument;
+}
+
+QDBusArgument &operator<<(QDBusArgument &argument, const DBusMenuEvent &event)
+{
+    argument.beginStructure();
+    argument << event.id << event.eventId << event.data << event.timestamp;
+    argument.endStructure();
+    return argument;
+}
+
+const QDBusArgument &operator>>(const QDBusArgument &argument, DBusMenuEvent &event)
+{
+    argument.beginStructure();
+    argument >> event.id >> event.eventId >> event.data >> event.timestamp;
     argument.endStructure();
     return argument;
 }
@@ -246,6 +264,27 @@ void TrayMenu::Event(int id, const QString &eventId, const QDBusVariant &, uint)
 bool TrayMenu::AboutToShow(int)
 {
     return false;
+}
+
+QList<int> TrayMenu::EventGroup(const QList<DBusMenuEvent> &events)
+{
+    QList<int> idErrors;
+    for (const DBusMenuEvent &event : events) {
+        if (has(event.id))
+            Event(event.id, event.eventId, event.data, event.timestamp);
+        else
+            idErrors.append(event.id);
+    }
+    return idErrors;
+}
+
+QList<int> TrayMenu::AboutToShowGroup(const QList<int> &ids, QList<int> &idErrors)
+{
+    for (int id : ids) {
+        if (!has(id))
+            idErrors.append(id);
+    }
+    return {};
 }
 
 TrayItem::TrayItem(const QDBusConnection &bus, const QString &logo, const QString &watcher,

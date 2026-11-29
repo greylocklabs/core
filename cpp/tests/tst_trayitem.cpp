@@ -152,6 +152,24 @@ void TestTrayItem::panelShowsAndDrivesTheEntry()
     QTRY_COMPARE(picked.size(), 2);
     QCOMPARE(picked.last().first().toString(), u"quit"_s);
 
+    // libdbusmenu, as in waybar, sends clicks as a group, naming the ids the menu lacks.
+    QDBusMessage group = QDBusMessage::createMethodCall(
+        tray.serviceName(), u"/MenuBar"_s, u"com.canonical.dbusmenu"_s, u"EventGroup"_s);
+    group << QVariant::fromValue(QList<DBusMenuEvent>{{1, u"clicked"_s, QDBusVariant(u""_s), 0},
+                                                      {9, u"clicked"_s, QDBusVariant(u""_s), 0}});
+    const QDBusMessage grouped = ask(group);
+    QCOMPARE(grouped.type(), QDBusMessage::ReplyMessage);
+    QCOMPARE(qdbus_cast<QList<int>>(grouped.arguments().at(0)), QList<int>{9});
+    QTRY_COMPARE(picked.size(), 3);
+    QCOMPARE(picked.last().first().toString(), u"open"_s);
+    QDBusMessage showing = QDBusMessage::createMethodCall(
+        tray.serviceName(), u"/MenuBar"_s, u"com.canonical.dbusmenu"_s, u"AboutToShowGroup"_s);
+    showing << QVariant::fromValue(QList<int>{0, 9});
+    const QDBusMessage shown = ask(showing);
+    QCOMPARE(shown.type(), QDBusMessage::ReplyMessage);
+    QCOMPARE(qdbus_cast<QList<int>>(shown.arguments().at(0)), QList<int>{});
+    QCOMPARE(qdbus_cast<QList<int>>(shown.arguments().at(1)), QList<int>{9});
+
     // Hidden, it leaves the bus.
     tray.setVisible(false);
     QTRY_VERIFY(!panel.interface()->isServiceRegistered(tray.serviceName()));
