@@ -16,6 +16,11 @@ and `scripts/release.sh` dates them.
   and `release.sh` stop there. Before taking this core, an app with a PKGBUILD sets its `pkgver` to its
   current version.
 
+### Fixed
+
+- The tray menu works under waybar, whose menus send clicks as `EventGroup`: `TrayMenu` serves it and
+  `AboutToShowGroup`.
+
 ## 0.12.0 - 2026-11-14
 
 ### Added
