@@ -110,7 +110,12 @@ androidComponents {
 
 android {
   namespace = "org.greylocklabs.ui"
-  compileSdk = 37
+  // 37.1: Compose 1.13 needs its APIs.
+  compileSdk {
+    version = release(37) {
+      minorApiLevel = 1
+    }
+  }
   defaultConfig {
     minSdk = 26
   }

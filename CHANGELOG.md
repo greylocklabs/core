@@ -3,6 +3,13 @@
 What changed in each release of core, for the people working on the apps that use it. Notes collect under Unreleased,
 and `scripts/release.sh` dates them.
 
+## Unreleased
+
+### Changed
+
+- The Android UI library compiles against Android API 37.1, which Compose 1.13 needs. An app taking this core
+  compiles against 37.1 too, as Compose's AAR metadata check asks every module to.
+
 ## 0.12.1 - 2026-11-29
 
 ### Added
