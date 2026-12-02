@@ -3,6 +3,13 @@
 What changed in each release of core, for the people working on the apps that use it. Notes collect under Unreleased,
 and `scripts/release.sh` dates them.
 
+## Unreleased
+
+### Added
+
+- An app's `upgrade` command updates it on Manjaro too, with the release's `<app>-manjaro-*.pkg.tar.zst`, built against
+  Manjaro's libraries, which lag Arch's. Arch's package is never taken there.
+
 ## 0.12.3 - 2026-12-01
 
 ### Fixed
