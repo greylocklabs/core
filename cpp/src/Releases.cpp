@@ -76,6 +76,7 @@ PackageSystem PackageSystem::detect(const QString &osRelease, const QString &arc
         fields.insert(QString::fromUtf8(line.left(equals)).trimmed(), value);
     }
     const QString id = fields.value(u"ID"_s);
+    const QStringList like = fields.value(u"ID_LIKE"_s).split(u' ', Qt::SkipEmptyParts);
     system.name = fields.value(u"PRETTY_NAME"_s, id);
     bool numeric = false;
     const int major = fields.value(u"VERSION_ID"_s).section(u'.', 0, 0).toInt(&numeric);
@@ -108,6 +109,14 @@ PackageSystem PackageSystem::detect(const QString &osRelease, const QString &arc
             system.kind = Kind::Deb;
             system.ubuntu = app().ubuntuDebs;
         }
+    } else if (id == u"manjaro") {
+        system.why =
+            QObject::tr("%1 holds back Arch's packages, so %2's built for Arch may not run "
+                        "there")
+                .arg(system.name, app().name);
+    } else if (id == u"arch" || like.contains(u"arch"_s)) {
+        // Built on Arch, for the systems kept as current as it, as CachyOS and EndeavourOS are.
+        system.kind = Kind::Pkg;
     } else {
         system.why =
             QObject::tr("%1 is not one %2 ships packages for").arg(system.name, app().name);
@@ -122,8 +131,10 @@ std::optional<ReleaseAsset> PackageSystem::packageIn(const Release &release) con
     static const QRegularExpression deb(u"^"_s + name + u"_[0-9][^/]*_amd64\\.deb$"_s);
     // Named apart from Debian's, so neither takes the other's.
     static const QRegularExpression ubuntuDeb(u"^"_s + name + u"-ubuntu_[0-9][^/]*_amd64\\.deb$"_s);
+    static const QRegularExpression pkg(u"^"_s + name + u"-[0-9][^/]*-x86_64\\.pkg\\.tar\\.zst$"_s);
     const QRegularExpression *pattern = kind == Kind::Rpm   ? &rpm
                                         : kind == Kind::Deb ? (ubuntu ? &ubuntuDeb : &deb)
+                                        : kind == Kind::Pkg ? &pkg
                                                             : nullptr;
     if (!pattern)
         return std::nullopt;

@@ -54,7 +54,8 @@ QJsonObject TestUpgrade::release(const QString &version, bool prerelease) const
     QJsonArray assets;
     for (const QString &name :
          {u"demo-%1-1.fc44.src.rpm"_s, u"demo-%1-1.fc44.x86_64.rpm"_s, u"demo_%1-1_amd64.deb"_s,
-          u"demo-ubuntu_%1-1~ubuntu26.04_amd64.deb"_s, u"demo-dbgsym_%1-1_amd64.deb"_s}) {
+          u"demo-ubuntu_%1-1~ubuntu26.04_amd64.deb"_s, u"demo-dbgsym_%1-1_amd64.deb"_s,
+          u"demo-%1-1-x86_64.pkg.tar.zst"_s}) {
         const QString file = name.arg(version);
         const QByteArray digest =
             QCryptographicHash::hash(file.toUtf8(), QCryptographicHash::Sha256).toHex();
@@ -113,9 +114,10 @@ int TestUpgrade::run(const Upgrade::Options &options, const QString &installed,
     if (!osRelease.open(QIODevice::WriteOnly))
         return -1;
     osRelease.write(
-        system == u"fedora"   ? "ID=fedora\nVERSION_ID=44\nPRETTY_NAME=\"Fedora Linux 44\"\n"
-        : system == u"ubuntu" ? "ID=ubuntu\nVERSION_ID=\"26.04\"\nPRETTY_NAME=\"Ubuntu 26.04\"\n"
-                              : "ID=debian\nVERSION_ID=13\nPRETTY_NAME=\"Debian 13\"\n");
+        system == u"fedora"    ? "ID=fedora\nVERSION_ID=44\nPRETTY_NAME=\"Fedora Linux 44\"\n"
+        : system == u"ubuntu"  ? "ID=ubuntu\nVERSION_ID=\"26.04\"\nPRETTY_NAME=\"Ubuntu 26.04\"\n"
+        : system == u"cachyos" ? "ID=cachyos\nID_LIKE=arch\nPRETTY_NAME=\"CachyOS\"\n"
+                               : "ID=debian\nVERSION_ID=13\nPRETTY_NAME=\"Debian 13\"\n");
     osRelease.close();
 
     m_out.clear();
@@ -176,6 +178,13 @@ void TestUpgrade::updatesToTheLatest()
     // Ubuntu's own revision is not part of the release either.
     QCOMPARE(run({}, u"0.2.3-1~ubuntu26.04"_s, u"ubuntu"_s), 0);
     QVERIFY(m_out.contains(u"up to date"_s));
+
+    // Arch's package, on a system kept as current as Arch, through pacman.
+    m_ran.clear();
+    QCOMPARE(run({}, u"0.2.1"_s, u"cachyos"_s), 0);
+    QCOMPARE(m_downloads.last(), u"demo-0.2.3-1-x86_64.pkg.tar.zst"_s);
+    QCOMPARE(plain(m_ran), (QList<QStringList>{{u"pacman"_s, u"-U"_s, u"--noconfirm"_s,
+                                                u"demo-0.2.3-1-x86_64.pkg.tar.zst"_s}}));
 }
 
 void TestUpgrade::upToDateDownloadsNothing()
