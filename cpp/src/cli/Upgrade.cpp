@@ -186,6 +186,9 @@ void Upgrade::install(const greylock::Release &release)
                              : release.version < m_current ? u"downgrade"_s
                                                            : u"install"_s;
         commands.append(sudo + QStringList{u"dnf"_s, verb, u"-y"_s, file});
+    } else if (m_system.kind == greylock::PackageSystem::Kind::Pkg) {
+        // pacman installs, updates, reinstalls and goes back alike.
+        commands.append(sudo + QStringList{u"pacman"_s, u"-U"_s, u"--noconfirm"_s, file});
     } else {
         // apt resolves dependencies from its lists, which may be stale.
         commands.append(sudo + QStringList{u"apt-get"_s, u"update"_s});
@@ -243,6 +246,8 @@ QString Upgrade::installedVersion()
     QProcess query;
     if (m_system.kind == greylock::PackageSystem::Kind::Rpm)
         query.start(u"rpm"_s, {u"-q"_s, u"--qf"_s, u"%{VERSION}"_s, greylock::identity::command()});
+    else if (m_system.kind == greylock::PackageSystem::Kind::Pkg)
+        query.start(u"pacman"_s, {u"-Q"_s, greylock::identity::command()});
     else
         query.start(u"dpkg-query"_s,
                     {u"-W"_s, u"-f=${Status}|${Version}"_s, greylock::identity::command()});
@@ -252,6 +257,9 @@ QString Upgrade::installedVersion()
     const QString output = QString::fromUtf8(query.readAllStandardOutput());
     if (m_system.kind == greylock::PackageSystem::Kind::Rpm)
         return releaseOf(output);
+    // As "name version-revision".
+    if (m_system.kind == greylock::PackageSystem::Kind::Pkg)
+        return releaseOf(output.section(u' ', 1));
     return output.startsWith(u"install ok installed|") ? releaseOf(output.section(u'|', 1))
                                                        : QString();
 }

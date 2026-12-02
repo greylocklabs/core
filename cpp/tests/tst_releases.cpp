@@ -77,6 +77,7 @@ void TestReleases::systemsWithoutPackagesSayWhy_data()
     const auto rpm = int(PackageSystem::Kind::Rpm);
     const auto deb = int(PackageSystem::Kind::Deb);
     const auto none = int(PackageSystem::Kind::Unsupported);
+    const auto pkg = int(PackageSystem::Kind::Pkg);
     QTest::newRow("fedora 44") << QByteArray("ID=fedora\nVERSION_ID=44\n") << u"x86_64"_s << rpm
                                << QString();
     QTest::newRow("fedora 45") << QByteArray("ID=fedora\nVERSION_ID=45\n") << u"x86_64"_s << rpm
@@ -96,7 +97,19 @@ void TestReleases::systemsWithoutPackagesSayWhy_data()
     QTest::newRow("ubuntu 24.04") << QByteArray("ID=ubuntu\nVERSION_ID=24.04\n") << u"x86_64"_s
                                   << none << u"older than Ubuntu 26.04: Demo needs Qt 6.8"_s;
     QTest::newRow("arch") << QByteArray("ID=arch\nPRETTY_NAME=\"Arch Linux\"\n") << u"x86_64"_s
-                          << none << u"Arch Linux is not one Demo ships packages for"_s;
+                          << pkg << QString();
+    // Kept as current as Arch, so Arch's package runs there.
+    QTest::newRow("cachyos") << QByteArray("ID=cachyos\nID_LIKE=arch\nPRETTY_NAME=\"CachyOS\"\n")
+                             << u"x86_64"_s << pkg << QString();
+    QTest::newRow("endeavouros") << QByteArray("ID=endeavouros\nID_LIKE=\"arch\"\n") << u"x86_64"_s
+                                 << pkg << QString();
+    QTest::newRow("manjaro") << QByteArray("ID=manjaro\nID_LIKE=arch\nPRETTY_NAME=\"Manjaro "
+                                           "Linux\"\n")
+                             << u"x86_64"_s << none << u"holds back Arch's packages"_s;
+    QTest::newRow("arch on arm") << QByteArray("ID=arch\n") << u"arm64"_s << none
+                                 << u"no packages for arm64"_s;
+    QTest::newRow("not arch") << QByteArray("ID=gentoo\nID_LIKE=archer\n") << u"x86_64"_s << none
+                              << u"is not one Demo ships packages for"_s;
     QTest::newRow("arm") << QByteArray("ID=fedora\nVERSION_ID=44\n") << u"arm64"_s << none
                          << u"no packages for arm64"_s;
     QTest::newRow("unknown") << QByteArray() << u"x86_64"_s << none << u"is missing"_s;
@@ -127,9 +140,11 @@ void TestReleases::systemsWithoutPackagesSayWhy()
 void TestReleases::findsTheSystemsPackage()
 {
     const Release published = *releases::parse(release(
-        u"v1.2.0"_s, {u"demo-1.2.0.tar.xz"_s, u"demo-1.2.0-1.fc44.x86_64.rpm"_s,
-                      u"demo-debuginfo-1.2.0-1.fc44.x86_64.rpm"_s, u"demo_1.2.0-1_amd64.deb"_s,
-                      u"demo-ubuntu_1.2.0-1_amd64.deb"_s, u"other_1.2.0-1_amd64.deb"_s}));
+        u"v1.2.0"_s,
+        {u"demo-1.2.0.tar.xz"_s, u"demo-1.2.0-1.fc44.x86_64.rpm"_s,
+         u"demo-debuginfo-1.2.0-1.fc44.x86_64.rpm"_s, u"demo_1.2.0-1_amd64.deb"_s,
+         u"demo-ubuntu_1.2.0-1_amd64.deb"_s, u"other_1.2.0-1_amd64.deb"_s,
+         u"demo-debug-1.2.0-1-x86_64.pkg.tar.zst"_s, u"demo-1.2.0-1-x86_64.pkg.tar.zst"_s}));
     PackageSystem system;
     system.kind = PackageSystem::Kind::Rpm;
     QCOMPARE(system.packageIn(published)->name, u"demo-1.2.0-1.fc44.x86_64.rpm"_s);
@@ -139,6 +154,8 @@ void TestReleases::findsTheSystemsPackage()
     QCOMPARE(system.packageIn(published)->name, u"demo-ubuntu_1.2.0-1_amd64.deb"_s);
     QVERIFY(
         !system.packageIn(*releases::parse(release(u"v1.2.0"_s, {u"other_1.2.0-1_amd64.deb"_s}))));
+    system.kind = PackageSystem::Kind::Pkg;
+    QCOMPARE(system.packageIn(published)->name, u"demo-1.2.0-1-x86_64.pkg.tar.zst"_s);
     system.kind = PackageSystem::Kind::Unsupported;
     QVERIFY(!system.packageIn(published));
 }

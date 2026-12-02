@@ -3,6 +3,15 @@
 What changed in each release of core, for the people working on the apps that use it. Notes collect under Unreleased,
 and `scripts/release.sh` dates them.
 
+## Unreleased
+
+### Fixed
+
+- An app's `upgrade` command updates it on Arch, and on systems kept as current as Arch whose os-release names it in
+  `ID_LIKE`, as CachyOS and EndeavourOS do, with pacman and the release's `.pkg.tar.zst`. It used to say Arch was not
+  one the app ships packages for. Manjaro, which holds Arch's packages back, is still refused, as the install script
+  refuses it.
+
 ## 0.12.2 - 2026-11-29
 
 ### Changed
