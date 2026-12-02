@@ -55,7 +55,7 @@ QJsonObject TestUpgrade::release(const QString &version, bool prerelease) const
     for (const QString &name :
          {u"demo-%1-1.fc44.src.rpm"_s, u"demo-%1-1.fc44.x86_64.rpm"_s, u"demo_%1-1_amd64.deb"_s,
           u"demo-ubuntu_%1-1~ubuntu26.04_amd64.deb"_s, u"demo-dbgsym_%1-1_amd64.deb"_s,
-          u"demo-%1-1-x86_64.pkg.tar.zst"_s}) {
+          u"demo-%1-1-x86_64.pkg.tar.zst"_s, u"demo-manjaro-%1-1-x86_64.pkg.tar.zst"_s}) {
         const QString file = name.arg(version);
         const QByteArray digest =
             QCryptographicHash::hash(file.toUtf8(), QCryptographicHash::Sha256).toHex();
@@ -117,6 +117,7 @@ int TestUpgrade::run(const Upgrade::Options &options, const QString &installed,
         system == u"fedora"    ? "ID=fedora\nVERSION_ID=44\nPRETTY_NAME=\"Fedora Linux 44\"\n"
         : system == u"ubuntu"  ? "ID=ubuntu\nVERSION_ID=\"26.04\"\nPRETTY_NAME=\"Ubuntu 26.04\"\n"
         : system == u"cachyos" ? "ID=cachyos\nID_LIKE=arch\nPRETTY_NAME=\"CachyOS\"\n"
+        : system == u"manjaro" ? "ID=manjaro\nID_LIKE=arch\nPRETTY_NAME=\"Manjaro Linux\"\n"
                                : "ID=debian\nVERSION_ID=13\nPRETTY_NAME=\"Debian 13\"\n");
     osRelease.close();
 
@@ -185,6 +186,9 @@ void TestUpgrade::updatesToTheLatest()
     QCOMPARE(m_downloads.last(), u"demo-0.2.3-1-x86_64.pkg.tar.zst"_s);
     QCOMPARE(plain(m_ran), (QList<QStringList>{{u"pacman"_s, u"-U"_s, u"--noconfirm"_s,
                                                 u"demo-0.2.3-1-x86_64.pkg.tar.zst"_s}}));
+    // Manjaro's own build.
+    QCOMPARE(run({}, u"0.2.1"_s, u"manjaro"_s), 0);
+    QCOMPARE(m_downloads.last(), u"demo-manjaro-0.2.3-1-x86_64.pkg.tar.zst"_s);
 }
 
 void TestUpgrade::upToDateDownloadsNothing()

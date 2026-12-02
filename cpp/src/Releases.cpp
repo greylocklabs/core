@@ -110,10 +110,8 @@ PackageSystem PackageSystem::detect(const QString &osRelease, const QString &arc
             system.ubuntu = app().ubuntuDebs;
         }
     } else if (id == u"manjaro") {
-        system.why =
-            QObject::tr("%1 holds back Arch's packages, so %2's built for Arch may not run "
-                        "there")
-                .arg(system.name, app().name);
+        system.kind = Kind::Pkg;
+        system.manjaro = true;
     } else if (id == u"arch" || like.contains(u"arch"_s)) {
         // Built on Arch, for the systems kept as current as it, as CachyOS and EndeavourOS are.
         system.kind = Kind::Pkg;
@@ -131,10 +129,13 @@ std::optional<ReleaseAsset> PackageSystem::packageIn(const Release &release) con
     static const QRegularExpression deb(u"^"_s + name + u"_[0-9][^/]*_amd64\\.deb$"_s);
     // Named apart from Debian's, so neither takes the other's.
     static const QRegularExpression ubuntuDeb(u"^"_s + name + u"-ubuntu_[0-9][^/]*_amd64\\.deb$"_s);
+    // Built against Manjaro's libraries, which lag Arch's.
+    static const QRegularExpression manjaroPkg(u"^"_s + name +
+                                               u"-manjaro-[0-9][^/]*-x86_64\\.pkg\\.tar\\.zst$"_s);
     static const QRegularExpression pkg(u"^"_s + name + u"-[0-9][^/]*-x86_64\\.pkg\\.tar\\.zst$"_s);
     const QRegularExpression *pattern = kind == Kind::Rpm   ? &rpm
                                         : kind == Kind::Deb ? (ubuntu ? &ubuntuDeb : &deb)
-                                        : kind == Kind::Pkg ? &pkg
+                                        : kind == Kind::Pkg ? (manjaro ? &manjaroPkg : &pkg)
                                                             : nullptr;
     if (!pattern)
         return std::nullopt;

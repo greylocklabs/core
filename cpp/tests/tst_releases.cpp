@@ -103,9 +103,10 @@ void TestReleases::systemsWithoutPackagesSayWhy_data()
                              << u"x86_64"_s << pkg << QString();
     QTest::newRow("endeavouros") << QByteArray("ID=endeavouros\nID_LIKE=\"arch\"\n") << u"x86_64"_s
                                  << pkg << QString();
+    // Its own build, as it lags Arch.
     QTest::newRow("manjaro") << QByteArray("ID=manjaro\nID_LIKE=arch\nPRETTY_NAME=\"Manjaro "
                                            "Linux\"\n")
-                             << u"x86_64"_s << none << u"holds back Arch's packages"_s;
+                             << u"x86_64"_s << pkg << QString();
     QTest::newRow("arch on arm") << QByteArray("ID=arch\n") << u"arm64"_s << none
                                  << u"no packages for arm64"_s;
     QTest::newRow("not arch") << QByteArray("ID=gentoo\nID_LIKE=archer\n") << u"x86_64"_s << none
@@ -139,12 +140,13 @@ void TestReleases::systemsWithoutPackagesSayWhy()
 
 void TestReleases::findsTheSystemsPackage()
 {
-    const Release published = *releases::parse(release(
-        u"v1.2.0"_s,
-        {u"demo-1.2.0.tar.xz"_s, u"demo-1.2.0-1.fc44.x86_64.rpm"_s,
-         u"demo-debuginfo-1.2.0-1.fc44.x86_64.rpm"_s, u"demo_1.2.0-1_amd64.deb"_s,
-         u"demo-ubuntu_1.2.0-1_amd64.deb"_s, u"other_1.2.0-1_amd64.deb"_s,
-         u"demo-debug-1.2.0-1-x86_64.pkg.tar.zst"_s, u"demo-1.2.0-1-x86_64.pkg.tar.zst"_s}));
+    const Release published = *releases::parse(
+        release(u"v1.2.0"_s,
+                {u"demo-1.2.0.tar.xz"_s, u"demo-1.2.0-1.fc44.x86_64.rpm"_s,
+                 u"demo-debuginfo-1.2.0-1.fc44.x86_64.rpm"_s, u"demo_1.2.0-1_amd64.deb"_s,
+                 u"demo-ubuntu_1.2.0-1_amd64.deb"_s, u"other_1.2.0-1_amd64.deb"_s,
+                 u"demo-debug-1.2.0-1-x86_64.pkg.tar.zst"_s, u"demo-1.2.0-1-x86_64.pkg.tar.zst"_s,
+                 u"demo-manjaro-1.2.0-1-x86_64.pkg.tar.zst"_s}));
     PackageSystem system;
     system.kind = PackageSystem::Kind::Rpm;
     QCOMPARE(system.packageIn(published)->name, u"demo-1.2.0-1.fc44.x86_64.rpm"_s);
@@ -156,6 +158,12 @@ void TestReleases::findsTheSystemsPackage()
         !system.packageIn(*releases::parse(release(u"v1.2.0"_s, {u"other_1.2.0-1_amd64.deb"_s}))));
     system.kind = PackageSystem::Kind::Pkg;
     QCOMPARE(system.packageIn(published)->name, u"demo-1.2.0-1-x86_64.pkg.tar.zst"_s);
+    system.manjaro = true;
+    QCOMPARE(system.packageIn(published)->name, u"demo-manjaro-1.2.0-1-x86_64.pkg.tar.zst"_s);
+    // Arch's may not run there, so none at all is better than it.
+    QVERIFY(!system.packageIn(
+        *releases::parse(release(u"v1.2.0"_s, {u"demo-1.2.0-1-x86_64.pkg.tar.zst"_s}))));
+    system.manjaro = false;
     system.kind = PackageSystem::Kind::Unsupported;
     QVERIFY(!system.packageIn(published));
 }

@@ -44,8 +44,8 @@ namespace releases {
 } // namespace releases
 
 /// The packages this system takes, read from os-release: the apps ship them
-/// for Fedora 44 or later, Debian 13 or later, Ubuntu 26.04 or later, and Arch
-/// and the systems kept as current as it, on x86_64.
+/// for Fedora 44 or later, Debian 13 or later, Ubuntu 26.04 or later, Arch and
+/// the systems kept as current as it, and Manjaro, on x86_64.
 struct PackageSystem
 {
     enum class Kind { Unsupported, Rpm, Deb, Pkg };
@@ -53,6 +53,8 @@ struct PackageSystem
     Kind kind = Kind::Unsupported;
     /// Ubuntu, when the app builds Ubuntu's debs apart from Debian's.
     bool ubuntu = false;
+    /// Manjaro, which takes a package built against its own libraries, as they lag Arch's.
+    bool manjaro = false;
     /// The system's own name, such as "Fedora Linux 44".
     QString name;
     /// Why there are no packages for it, when there are none.

@@ -75,10 +75,6 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>%1 holds back Arch&apos;s packages, so %2&apos;s built for Arch may not run there</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>%1 is not one %2 ships packages for</source>
         <translation type="unfinished"></translation>
     </message>
