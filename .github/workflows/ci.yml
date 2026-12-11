@@ -36,6 +36,8 @@ jobs:
         run: tests/make_test.sh
       - name: Format a made-up app's QML with a stand-in qmlformat
         run: tests/format_test.sh
+      - name: Report a made-up app's missing Arch package
+        run: tests/arch_test.sh
 
   cpp:
     strategy:
