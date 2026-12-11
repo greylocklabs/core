@@ -55,6 +55,9 @@ the shared C++, the `Greylock.Ui` QML module and the shared site files move in n
   version code, and its name comes from `settings.gradle.kts`.
 - `tooling/release.mk` holds the `release` and `release-dry` targets. `common.mk` includes it, and an app without
   `common.mk`, such as Woodshed, includes it alone, setting `RELEASE_SCOPE` if its commits need a scope.
+- `tooling/arch-package.sh` builds an app's Arch or Manjaro package from its release tarball, in an Arch or Manjaro
+  container, with the AUR's copies of its PKGBUILDs, and `tooling/arch-missing.sh` opens an issue when a release went
+  out without one.
 - `tooling/source-tarball.sh` writes an app's release tarball with core's buildable files, such as the themes,
   included at `core/`, since `git archive` leaves submodules out.
 - `tooling/common.mk` holds the everyday make targets: `build`, `run`, `logs`, `watch`, `gallery`, `screenshots`,

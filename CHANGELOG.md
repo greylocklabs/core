@@ -3,6 +3,14 @@
 What changed in each release of core, for the people working on the apps that use it. Notes collect under Unreleased,
 and `scripts/release.sh` dates them.
 
+## Unreleased
+
+### Added
+
+- `tooling/arch-package.sh` builds an app's Arch package, or its Manjaro one, from its release tarball, as both apps'
+  release workflows did on their own, and `tooling/arch-missing.sh` opens an issue naming the package a release went
+  out without, with a link to the failed build.
+
 ## 0.12.4 - 2026-12-01
 
 ### Added
