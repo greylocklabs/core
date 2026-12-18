@@ -3,6 +3,16 @@
 What changed in each release of core, for the people working on the apps that use it. Notes collect under Unreleased,
 and `scripts/release.sh` dates them.
 
+## Unreleased
+
+### Added
+
+- `Greylock.Ui` has the `Themes` singleton, the theme choices each app kept as its own: built-in and user themes,
+  customizing, import and export, and a theme just for one run. An app gives it a read and a write for its settings
+  with `setStore()`. `ThemeEditor` edits the user's theme with it, and `UpdateDialog` says a newer release is out,
+  given the app's name, versions, notes page and upgrade command.
+- `ThemeLoader::defaultId()` names the built-in default theme.
+
 ## 0.14.0 - 2026-12-18
 
 ### Added

@@ -190,8 +190,11 @@ void TestGreylockUi::everyComponentLoads_data()
     QTest::newRow("SuggestionPopup")
         << u"SuggestionPopup { items: [{ text: \"One\" }]; iconFor: item => ({ name: \"note\", color: \"red\" }) }"_s;
     QTest::newRow("SwitcherRow") << u"SwitcherRow { text: \"Row\"; detail: \"Ctrl+N\" }"_s;
+    QTest::newRow("ThemeEditor") << u"ThemeEditor {}"_s;
     QTest::newRow("Tip") << u"Tip { text: \"A tip\" }"_s;
     QTest::newRow("Toggle") << u"Toggle { text: \"On\"; checked: true }"_s;
+    QTest::newRow("UpdateDialog")
+        << u"UpdateDialog { appName: \"App\"; version: \"1.0\"; update: \"1.1\"; updatePage: \"https://example.org\"; command: \"app upgrade\" }"_s;
     QTest::newRow("WindowControls") << u"WindowControls { buttons: [\"close\"] }"_s;
 }
 

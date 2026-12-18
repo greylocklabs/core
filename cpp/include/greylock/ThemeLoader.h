@@ -29,6 +29,8 @@ public:
 
     /// The built-in default, which every other theme is parsed over.
     [[nodiscard]] static const ThemeSpec &defaultTheme();
+    /// The built-in id of defaultTheme().
+    [[nodiscard]] static QString defaultId();
 
     /// Whether `idOrPath` names a theme file rather than a built-in id.
     [[nodiscard]] static bool isPath(const QString &idOrPath);

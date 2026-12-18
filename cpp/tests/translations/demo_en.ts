@@ -147,6 +147,56 @@
     </message>
 </context>
 <context>
+    <name>ThemeEditor</name>
+    <message>
+        <source>Theme colors</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Changes save as you go and show in the window beside.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 color</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>UpdateDialog</name>
+    <message>
+        <source>%1 %2 is out</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>You have %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Update it from a terminal, then open %1 again:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Copied</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>What&apos;s new in %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 looks for new releases once a day. Settings can turn that off.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>WindowControls</name>
     <message>
         <source>Minimize</source>
@@ -303,6 +353,21 @@
     </message>
     <message>
         <source>could not get %1 from GitHub: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>greylock::ui::Themes</name>
+    <message>
+        <source>My %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Built-in themes cannot be changed; customize a copy instead.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Built-in themes cannot be deleted.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
