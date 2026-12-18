@@ -264,6 +264,11 @@ QStringList ThemeLoader::builtInIds()
     return ids;
 }
 
+QString ThemeLoader::defaultId()
+{
+    return kDefaultId;
+}
+
 const ThemeSpec &ThemeLoader::defaultTheme()
 {
     static const ThemeSpec theme =

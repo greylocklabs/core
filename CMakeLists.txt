@@ -152,6 +152,8 @@ if(TARGET Qt6::Quick)
         SOURCES
             cpp/include/greylock/ui/Theme.h
             cpp/src/ui/Theme.cpp
+            cpp/include/greylock/ui/Themes.h
+            cpp/src/ui/Themes.cpp
         QML_FILES
             ui/Badge.qml
             ui/CheckBox.qml
@@ -175,8 +177,10 @@ if(TARGET Qt6::Quick)
             ui/StickerButton.qml
             ui/SuggestionPopup.qml
             ui/SwitcherRow.qml
+            ui/ThemeEditor.qml
             ui/Tip.qml
             ui/Toggle.qml
+            ui/UpdateDialog.qml
             ui/WindowControls.qml
     )
     # The bundled fonts the default theme names, so it looks the same everywhere.
