@@ -155,14 +155,25 @@ if(TARGET Qt6::Quick)
         QML_FILES
             ui/Badge.qml
             ui/CheckBox.qml
+            ui/CloseButton.qml
+            ui/DangerButton.qml
+            ui/Dropdown.qml
             ui/Field.qml
             ui/FormRow.qml
             ui/Glyph.qml
             ui/IconButton.qml
             ui/KeyCap.qml
             ui/LazyPopup.qml
+            ui/Logo.qml
+            ui/MenuCard.qml
+            ui/MenuEntry.qml
+            ui/PickerButton.qml
+            ui/PillButton.qml
             ui/ResizeFrame.qml
+            ui/Scrim.qml
             ui/SoftShadow.qml
+            ui/StickerButton.qml
+            ui/SuggestionPopup.qml
             ui/SwitcherRow.qml
             ui/Tip.qml
             ui/Toggle.qml

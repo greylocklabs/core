@@ -3,6 +3,14 @@
 What changed in each release of core, for the people working on the apps that use it. Notes collect under Unreleased,
 and `scripts/release.sh` dates them.
 
+## Unreleased
+
+### Added
+
+- `Greylock.Ui` has the rest of the components the apps drew nearly alike: `CloseButton`, `DangerButton`, `Dropdown`,
+  `Logo`, `MenuCard`, `MenuEntry`, `PickerButton`, `PillButton`, `Scrim`, `StickerButton` and `SuggestionPopup`. `Logo`
+  takes the app's face as `image`, and `SuggestionPopup` puts an icon before each suggestion that its `iconFor` names.
+
 ## 0.13.0 - 2026-12-18
 
 ### Added
