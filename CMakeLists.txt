@@ -65,6 +65,8 @@ add_library(greylock_core STATIC
     cpp/src/Issues.cpp
     cpp/include/greylock/LogFile.h
     cpp/src/LogFile.cpp
+    cpp/include/greylock/MonthModel.h
+    cpp/src/MonthModel.cpp
     cpp/include/greylock/Notifications.h
     cpp/src/Notifications.cpp
     cpp/include/greylock/ProblemReport.h
@@ -138,6 +140,9 @@ if(TARGET Qt6::Quick)
     target_link_libraries(greylock_ui PUBLIC greylock::core Qt6::Qml Qt6::Quick Qt6::QuickControls2)
     # Named as the app's own, so a log's categories stay the app's.
     target_compile_definitions(greylock_ui PRIVATE GREYLOCK_APP_DIR="${GREYLOCK_APP_DIR}")
+    # Greylock.Ui shows MonthModel as a foreign type, which its registrar can describe only from
+    # greylock::core's metatypes.
+    qt_extract_metatypes(greylock_core)
 
     # Greylock.Ui, the QML components and Theme singleton the apps share. An app's own module
     # lists it under IMPORTS, so its files see these types without importing it themselves.
@@ -150,6 +155,7 @@ if(TARGET Qt6::Quick)
         # when QtQuick is a declared dependency.
         DEPENDENCIES QtQuick
         SOURCES
+            cpp/include/greylock/ui/MonthModelForeign.h
             cpp/include/greylock/ui/Theme.h
             cpp/src/ui/Theme.cpp
             cpp/include/greylock/ui/Themes.h
@@ -159,6 +165,7 @@ if(TARGET Qt6::Quick)
             ui/CheckBox.qml
             ui/CloseButton.qml
             ui/DangerButton.qml
+            ui/DatePicker.qml
             ui/Dropdown.qml
             ui/Field.qml
             ui/FormRow.qml

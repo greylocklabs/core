@@ -20,6 +20,7 @@ greylock_add_test(tst_color)
 greylock_add_test(tst_desktop)
 greylock_add_test(tst_theme)
 greylock_add_test(tst_identity)
+greylock_add_test(tst_monthmodel)
 greylock_add_test(tst_themelibrary)
 greylock_add_test(tst_releasenotes)
 # The Demo app's changelog, where an app builds its own in.
