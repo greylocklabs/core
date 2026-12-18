@@ -86,8 +86,11 @@ Popup {
                     spacing: Theme.space2
 
                     Glyph {
-                        readonly property var icon: root.iconFor ? root.iconFor(row.modelData) :
-                                                                   null
+                        readonly property var icon: {
+                            // Older qmllint flags a var property called directly.
+                            const pick = root.iconFor
+                            return pick ? pick(row.modelData) : null
+                        }
 
                         anchors.verticalCenter: parent.verticalCenter
                         visible: icon !== null
