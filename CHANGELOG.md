@@ -3,6 +3,18 @@
 What changed in each release of core, for the people working on the apps that use it. Notes collect under Unreleased,
 and `scripts/release.sh` dates them.
 
+## Unreleased
+
+### Added
+
+- `greylock::ui` holds a `Greylock.Ui` QML module. Its `Theme` singleton is the theme the apps each kept as their own:
+  it loads a theme by id or path, reloads an edited file, bundles Nunito and Fraunces, and has the colors, shapes, type,
+  motion, spacing, text sizes and metrics Jot and Callie share, with `buttonEdge` and `badgeSize`. Beside it are the
+  components both apps drew alike: `Badge`, `CheckBox`, `Field`, `FormRow`, `Glyph`, `IconButton`, `KeyCap`,
+  `LazyPopup`, `ResizeFrame`, `SoftShadow`, `SwitcherRow`, `Tip`, `Toggle` and `WindowControls`. An app lists
+  `Greylock.Ui` under its module's `IMPORTS`, links `greylock_uiplugin`, and moves its own values into an `AppTheme`.
+- `greylock_add_translations()` reads `greylock::ui`'s strings into the app's translations as well as core's.
+
 ## 0.12.5 - 2026-12-11
 
 ### Added

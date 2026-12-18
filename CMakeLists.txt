@@ -125,6 +125,7 @@ qt_add_resources(greylock_core "greylock_themes"
 # on core needs no Qt Quick. It is built where Qt Quick is installed.
 find_package(Qt6 6.8 QUIET COMPONENTS Qml Quick)
 if(TARGET Qt6::Quick)
+    find_package(Qt6 6.8 REQUIRED COMPONENTS QuickControls2)
     add_library(greylock_ui STATIC
         cpp/include/greylock/ui/LiveQml.h
         cpp/src/ui/LiveQml.cpp
@@ -132,7 +133,47 @@ if(TARGET Qt6::Quick)
     add_library(greylock::ui ALIAS greylock_ui)
     target_compile_features(greylock_ui PUBLIC cxx_std_20)
     target_include_directories(greylock_ui PUBLIC cpp/include)
-    target_link_libraries(greylock_ui PUBLIC greylock::core Qt6::Qml Qt6::Quick)
+    # The QML type registration names its C++ types' headers by file name alone.
+    target_include_directories(greylock_ui PRIVATE cpp/include/greylock/ui)
+    target_link_libraries(greylock_ui PUBLIC greylock::core Qt6::Qml Qt6::Quick Qt6::QuickControls2)
+    # Named as the app's own, so a log's categories stay the app's.
+    target_compile_definitions(greylock_ui PRIVATE GREYLOCK_APP_DIR="${GREYLOCK_APP_DIR}")
+
+    # Greylock.Ui, the QML components and Theme singleton the apps share. An app's own module
+    # lists it under IMPORTS, so its files see these types without importing it themselves.
+    qt_add_qml_module(greylock_ui
+        URI Greylock.Ui
+        VERSION 1.0
+        # qmllint and qmlls expect the output path to mirror the module URI.
+        OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/Greylock/Ui
+        # Theme exposes QColor properties; older qmllint only maps them to QML's color type
+        # when QtQuick is a declared dependency.
+        DEPENDENCIES QtQuick
+        SOURCES
+            cpp/include/greylock/ui/Theme.h
+            cpp/src/ui/Theme.cpp
+        QML_FILES
+            ui/Badge.qml
+            ui/CheckBox.qml
+            ui/Field.qml
+            ui/FormRow.qml
+            ui/Glyph.qml
+            ui/IconButton.qml
+            ui/KeyCap.qml
+            ui/LazyPopup.qml
+            ui/ResizeFrame.qml
+            ui/SoftShadow.qml
+            ui/SwitcherRow.qml
+            ui/Tip.qml
+            ui/Toggle.qml
+            ui/WindowControls.qml
+    )
+    # The bundled fonts the default theme names, so it looks the same everywhere.
+    qt_add_resources(greylock_ui "greylock_fonts"
+        PREFIX "/greylock"
+        BASE "${PROJECT_SOURCE_DIR}"
+        FILES fonts/Nunito-Variable.ttf fonts/Fraunces-Variable.ttf
+    )
 endif()
 
 include(cmake/GreylockTranslations.cmake)

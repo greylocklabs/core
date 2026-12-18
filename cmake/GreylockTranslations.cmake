@@ -1,6 +1,6 @@
 # greylock_add_translations(<target> SOURCE_TARGETS <targets>... [DIRECTORY <dir>])
 #
-# Keeps every qsTr() and tr() string of the source targets, and of greylock::core, in
+# Keeps every qsTr() and tr() string of the source targets, and of greylock::core and greylock::ui, in
 # <dir>/<GREYLOCK_APP_DIR>_<language>.ts, translations/ by default, and compiles them into
 # <target> at :/i18n, where greylock::installTranslations() finds them. English is always there:
 # its translations reword the app without touching the code. Another language is another file
@@ -24,8 +24,13 @@ function(greylock_add_translations target)
     list(REMOVE_DUPLICATES ts_files)
     # Named here, as the test reads the project file Qt names after it.
     set(lupdate "${GREYLOCK_APP_DIR}_lupdate")
+    # Core's own strings too, its shared QML components' among them where it builds them.
+    set(core_targets greylock_core)
+    if(TARGET greylock_ui)
+        list(APPEND core_targets greylock_ui)
+    endif()
     qt_add_translations(${target}
-        SOURCE_TARGETS ${arg_SOURCE_TARGETS} greylock_core
+        SOURCE_TARGETS ${arg_SOURCE_TARGETS} ${core_targets}
         TS_FILES ${ts_files}
         RESOURCE_PREFIX /i18n
         LUPDATE_TARGET ${lupdate}
