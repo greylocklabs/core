@@ -58,7 +58,7 @@ jobs:
         run: >-
           dnf install -y --setopt=install_weak_deps=False
           git gcc-c++ cmake ninja-build clang-tools-extra qt6-qtbase-devel qt6-qtdeclarative-devel
-          tomlplusplus-devel dbus-daemon qt6-qttools-devel qt6-linguist
+          tomlplusplus-devel dbus-daemon qt6-qttools-devel qt6-linguist diffutils
 
       - name: Install build dependencies (Debian)
         if: matrix.name == 'debian'

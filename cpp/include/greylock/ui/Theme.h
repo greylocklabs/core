@@ -17,8 +17,8 @@ namespace greylock::ui {
 
 /// The `Theme` singleton the apps' QML reads its shared visual values from. Colors, shapes, type
 /// and motion come from the active theme file and change together; spacing, text sizes and
-/// metrics are constants, as they are product decisions. Each app keeps its own values, as Jot's
-/// editor or Callie's calendar, in an `AppTheme` beside it.
+/// metrics are constants, as they are product decisions. Each app keeps its own values, such as
+/// an editor's or a calendar's, in an `AppTheme` beside it.
 class Theme : public QObject
 {
     Q_OBJECT
