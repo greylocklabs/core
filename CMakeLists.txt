@@ -155,6 +155,8 @@ if(TARGET Qt6::Quick)
         # when QtQuick is a declared dependency.
         DEPENDENCIES QtQuick
         SOURCES
+            cpp/include/greylock/ui/KeyEngine.h
+            cpp/src/ui/KeyEngine.cpp
             cpp/include/greylock/ui/MonthModelForeign.h
             cpp/include/greylock/ui/Theme.h
             cpp/src/ui/Theme.cpp
@@ -188,6 +190,7 @@ if(TARGET Qt6::Quick)
             ui/Tip.qml
             ui/Toggle.qml
             ui/UpdateDialog.qml
+            ui/WhichKey.qml
             ui/WindowControls.qml
     )
     # The bundled fonts the default theme names, so it looks the same everywhere.

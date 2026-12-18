@@ -10,6 +10,9 @@ and `scripts/release.sh` dates them.
 - `greylock::MonthModel` is the month as whole weeks that both apps kept as their own, and `Greylock.Ui` offers it as
   `MonthModel` with a `DatePicker` that picks a day from it. The app can give the picker the day weeks start on,
   today as it counts it, and `dayNamed` to read a day typed in words.
+- `KeyEngine` turns vi mode's keys into actions, as both apps' routers did: single keys, runs of them such as `gg`,
+  and the leader key with its timeout, leaving text fields and popups their keys. An app's `KeyRouter` derives from it
+  and lists its actions, and `WhichKey` shows the keys that can follow the leader.
 
 ## 0.15.0 - 2026-12-18
 
