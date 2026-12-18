@@ -167,14 +167,28 @@ void TestGreylockUi::everyComponentLoads_data()
     QTest::addColumn<QString>("source");
     QTest::newRow("Badge") << u"Badge { count: 3 }"_s;
     QTest::newRow("CheckBox") << u"CheckBox { text: \"Done\"; checked: true }"_s;
+    QTest::newRow("CloseButton") << u"CloseButton {}"_s;
+    QTest::newRow("DangerButton") << u"DangerButton { label: \"Delete\" }"_s;
+    QTest::newRow("Dropdown")
+        << u"Dropdown { model: [{ id: 1, name: \"One\" }]; currentValue: 1 }"_s;
     QTest::newRow("Field") << u"Field { placeholderText: \"Name\" }"_s;
     QTest::newRow("FormRow") << u"FormRow { label: \"Name\" }"_s;
     QTest::newRow("Glyph") << u"Glyph { name: \"close\" }"_s;
     QTest::newRow("IconButton") << u"IconButton { glyph: \"plus\" }"_s;
     QTest::newRow("KeyCap") << u"KeyCap { keys: \"Ctrl+K\" }"_s;
     QTest::newRow("LazyPopup") << u"LazyPopup { sourceComponent: Tip { text: \"Hi\" } }"_s;
+    QTest::newRow("Logo") << u"Logo { image: \"\" }"_s;
+    QTest::newRow("MenuCard")
+        << u"MenuCard { MenuEntry { text: \"Open\"; glyph: \"plus\"; keys: \"Ctrl+O\" } }"_s;
+    QTest::newRow("PickerButton") << u"PickerButton { text: \"Week\" }"_s;
+    QTest::newRow("PillButton") << u"PillButton { label: \"Today\" }"_s;
     QTest::newRow("ResizeFrame") << u"ResizeFrame {}"_s;
+    QTest::newRow("Scrim") << u"Scrim {}"_s;
     QTest::newRow("SoftShadow") << u"SoftShadow { width: 40; height: 20 }"_s;
+    QTest::newRow("StickerButton")
+        << u"StickerButton { text: \"Save\"; glyph: \"refresh\"; spinning: true }"_s;
+    QTest::newRow("SuggestionPopup")
+        << u"SuggestionPopup { items: [{ text: \"One\" }]; iconFor: item => ({ name: \"note\", color: \"red\" }) }"_s;
     QTest::newRow("SwitcherRow") << u"SwitcherRow { text: \"Row\"; detail: \"Ctrl+N\" }"_s;
     QTest::newRow("Tip") << u"Tip { text: \"A tip\" }"_s;
     QTest::newRow("Toggle") << u"Toggle { text: \"On\"; checked: true }"_s;
