@@ -216,6 +216,17 @@
     </message>
 </context>
 <context>
+    <name>WhichKey</name>
+    <message>
+        <source>then</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>then, or Esc</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>WindowControls</name>
     <message>
         <source>Minimize</source>
