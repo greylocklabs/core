@@ -169,6 +169,9 @@ void TestGreylockUi::everyComponentLoads_data()
     QTest::newRow("CheckBox") << u"CheckBox { text: \"Done\"; checked: true }"_s;
     QTest::newRow("CloseButton") << u"CloseButton {}"_s;
     QTest::newRow("DangerButton") << u"DangerButton { label: \"Delete\" }"_s;
+    QTest::newRow("DatePicker") << u"DatePicker { placeholder: \"No day\" }"_s;
+    QTest::newRow("DatePicker, typed")
+        << u"DatePicker { day: new Date(2026, 0, 5); firstDay: 1; today: new Date(2026, 0, 2); dayNamed: words => new Date(NaN) }"_s;
     QTest::newRow("Dropdown")
         << u"Dropdown { model: [{ id: 1, name: \"One\" }]; currentValue: 1 }"_s;
     QTest::newRow("Field") << u"Field { placeholderText: \"Name\" }"_s;

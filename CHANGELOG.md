@@ -3,6 +3,14 @@
 What changed in each release of core, for the people working on the apps that use it. Notes collect under Unreleased,
 and `scripts/release.sh` dates them.
 
+## Unreleased
+
+### Added
+
+- `greylock::MonthModel` is the month as whole weeks that both apps kept as their own, and `Greylock.Ui` offers it as
+  `MonthModel` with a `DatePicker` that picks a day from it. The app can give the picker the day weeks start on,
+  today as it counts it, and `dayNamed` to read a day typed in words.
+
 ## 0.15.0 - 2026-12-18
 
 ### Added

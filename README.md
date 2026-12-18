@@ -17,6 +17,7 @@ the shared C++, the `Greylock.Ui` QML module and the shared site files move in n
   - The theme engine: `greylock::color` (OKLCH, contrast and hex parsing), `greylock::ThemeSpec`,
     `greylock::ThemeLoader` and `greylock::base16`.
   - `greylock::ThemeLibrary`: the user's own theme files.
+  - `greylock::MonthModel`: a month as whole weeks, for a date picker or mini month.
   - The desktop session, over D-Bus, for an app that keeps running in the background:
     `greylock::TrayItem` (its tray entry, with the menu the app gives it),
     `greylock::FreedesktopNotifications`, `greylock::SingleInstance` (one copy per session, which
