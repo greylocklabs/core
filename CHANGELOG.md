@@ -3,6 +3,13 @@
 What changed in each release of core, for the people working on the apps that use it. Notes collect under Unreleased,
 and `scripts/release.sh` dates them.
 
+## Unreleased
+
+### Fixed
+
+- `tooling/commitlint.mjs` lets Dependabot's commits have headers longer than 72 characters, as it already let their
+  bodies' lines run long, since it names a group's updates at length.
+
 ## 0.16.0 - 2026-12-18
 
 ### Added

@@ -16,6 +16,14 @@ export function config(scopes) {
             const long = (body ?? "").split("\n").some((line) => line.length > max);
             return [!long, `body's lines must not be longer than ${max} characters`];
           },
+          // header-max-length, except for Dependabot, which names a group's updates at length.
+          "header-length": ({ header, raw }, _when, max) => {
+            if (/^Signed-off-by: dependabot\[bot\]/m.test(raw)) return [true];
+            return [
+              (header ?? "").length <= max,
+              `header must not be longer than ${max} characters, current length is ${(header ?? "").length}`,
+            ];
+          },
         },
       },
     ],
@@ -41,7 +49,8 @@ export function config(scopes) {
       "scope-empty": [0], // cross-cutting commits may omit a scope
       "subject-case": [2, "always", "lower-case"],
       "subject-full-stop": [2, "never", "."],
-      "header-max-length": [2, "always", 72],
+      "header-max-length": [0],
+      "header-length": [2, "always", 72],
       "body-max-line-length": [0],
       "body-line-length": [2, "always", 100],
     },
