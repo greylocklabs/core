@@ -3,6 +3,13 @@
 What changed in each release of core, for the people working on the apps that use it. Notes collect under Unreleased,
 and `scripts/release.sh` dates them.
 
+## Unreleased
+
+### Fixed
+
+- toml++ is found for the whole build, so an app's test programs that link `greylock_uiplugin` no longer make Qt
+  warn, once for each, that `tomlplusplus::tomlplusplus` does not exist in their folder.
+
 ## 0.16.1 - 2026-12-18
 
 ### Fixed

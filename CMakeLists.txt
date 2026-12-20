@@ -22,7 +22,8 @@ if(PROJECT_IS_TOP_LEVEL)
 endif()
 
 find_package(Qt6 6.8 REQUIRED COMPONENTS Core Gui Network DBus)
-find_package(tomlplusplus REQUIRED)
+# Global, so the apps' own folders see it too, where Qt walks what their targets link.
+find_package(tomlplusplus REQUIRED GLOBAL)
 
 # The app core is built into, set by the app before add_subdirectory(core). On its own,
 # core is built for a made-up Demo app, as its tests expect.
