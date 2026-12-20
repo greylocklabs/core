@@ -3,6 +3,13 @@
 What changed in each release of core, for the people working on the apps that use it. Notes collect under Unreleased,
 and `scripts/release.sh` dates them.
 
+## Unreleased
+
+### Fixed
+
+- `.qmlls.ini`, which Qt writes into core's folder when an app's build makes its QML language server settings, is
+  ignored, so the app no longer sees core as holding untracked content.
+
 ## 0.16.2 - 2026-12-20
 
 ### Fixed
