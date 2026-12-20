@@ -1,1 +1,3 @@
 node_modules/
+# Qt writes this for the QML language server into each folder with a QML module.
+.qmlls.ini
