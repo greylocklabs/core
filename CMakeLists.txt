@@ -124,6 +124,9 @@ qt_add_resources(greylock_core "greylock_themes"
     FILES ${greylock_themes}
 )
 
+include(cmake/GreylockQml.cmake)
+include(cmake/GreylockTranslations.cmake)
+
 # greylock::ui, for apps drawn in Qt Quick, apart from greylock::core so a command line built
 # on core needs no Qt Quick. It is built where Qt Quick is installed.
 find_package(Qt6 6.8 QUIET COMPONENTS Qml Quick)
@@ -194,6 +197,7 @@ if(TARGET Qt6::Quick)
             ui/WhichKey.qml
             ui/WindowControls.qml
     )
+    greylock_qml_bytecode_only(greylock_ui)
     # The bundled fonts the default theme names, so it looks the same everywhere.
     qt_add_resources(greylock_ui "greylock_fonts"
         PREFIX "/greylock"
@@ -201,8 +205,6 @@ if(TARGET Qt6::Quick)
         FILES fonts/Nunito-Variable.ttf fonts/Fraunces-Variable.ttf
     )
 endif()
-
-include(cmake/GreylockTranslations.cmake)
 
 option(GREYLOCK_BUILD_TESTS "Build core's tests" ${PROJECT_IS_TOP_LEVEL})
 if(GREYLOCK_BUILD_TESTS)

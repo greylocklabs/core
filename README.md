@@ -27,6 +27,8 @@ the shared C++, the `Greylock.Ui` QML module and the shared site files move in n
     the desktop's own chooser, through its portal, with its places and bookmarks.
   - `greylock::installTranslations()` and `cmake/GreylockTranslations.cmake`: an app's strings, core's
     among them, in Qt translation files, with English wording that can be edited apart from the code.
+  - `cmake/GreylockQml.cmake`: `greylock_qml_bytecode_only()` keeps an app's QML modules off Qt's private API,
+    which would tie its packages to one Qt minor version, and `greylock_no_private_qt_api()` tests that it stays off.
   - `greylock::logfile`: the app's log file beside the terminal, kept short, with debug messages on request.
   - `greylock::problemreport` and `greylock::issues`: "Report a problem", sent to the shared report service
     or opened as a new issue in the app's repository.
