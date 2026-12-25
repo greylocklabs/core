@@ -3,6 +3,19 @@
 What changed in each release of core, for the people working on the apps that use it. Notes collect under Unreleased,
 and `scripts/release.sh` dates them.
 
+## Unreleased
+
+### Added
+
+- `cmake/GreylockQml.cmake`: `greylock_qml_bytecode_only()` compiles a QML module to bytecode alone, and
+  `greylock_no_private_qt_api()` adds a test that fails while an executable uses Qt's private API. The C++ that
+  qmlcachegen writes otherwise calls that API, which ties a package to the one Qt minor version it was built
+  against, so a distribution's Qt update leaves it unable to install or run.
+
+### Changed
+
+- `Greylock.Ui` is compiled to bytecode alone, so it no longer ties the apps to one Qt minor version.
+
 ## 0.16.3 - 2026-12-20
 
 ### Fixed
