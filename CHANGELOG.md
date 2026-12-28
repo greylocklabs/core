@@ -3,6 +3,13 @@
 What changed in each release of core, for the people working on the apps that use it. Notes collect under Unreleased,
 and `scripts/release.sh` dates them.
 
+## Unreleased
+
+### Fixed
+
+- `greylock_qml_bytecode_only()` also keeps a module off Qt's private API with Qt 6.12, whose qmlcachegen writes code
+  that checks even bytecode through it unless told not to.
+
 ## 0.16.4 - 2026-12-25
 
 ### Added

@@ -6,6 +6,10 @@
 function(greylock_qml_bytecode_only)
     foreach(target IN LISTS ARGN)
         set_property(TARGET ${target} APPEND PROPERTY QT_QMLCACHEGEN_ARGUMENTS --only-bytecode)
+        # From Qt 6.12, bytecode comes with code that checks it through Qt's private API too.
+        if(Qt6Qml_VERSION VERSION_GREATER_EQUAL 6.12)
+            set_property(TARGET ${target} APPEND PROPERTY QT_QMLCACHEGEN_ARGUMENTS --no-aot-validation)
+        endif()
     endforeach()
 endfunction()
 
